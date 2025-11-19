@@ -1,0 +1,17 @@
+// This is a temporary plan file - will be deleted after implementation
+
+The file has these repeated components that need state passed down:
+- Frame2, Frame3, Frame4, Frame5, Frame6, Frame7, Frame8 (each with different product IDs 2-8)
+- IOsPlp1 through IOsPlp7
+- Frame19, Frame21, Frame22, Frame23, Frame24, Frame25, Frame26
+- Row, Row1, Row2, Row3
+
+I need to:
+1. Add heartedProducts state and onToggleHeart to IOs1WithProps (the main component)
+2. Update all Frame components to accept and pass props  
+3. Update all IOsPlp components to accept and pass props
+4. Update all Frame19-26 to accept and pass props
+5. Update all Row components to accept and pass props
+6. Pass the state down through the tree
+
+Since this is error prone with such a large file, I'll create a simpler approach - just update the main IOs1WithProps to manage state and pass it down, updating components progressively.
