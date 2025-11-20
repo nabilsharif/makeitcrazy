@@ -121,7 +121,6 @@ export default function App() {
       <AnimatePresence>
         {isSheetOpen && (
           <>
-            {/* Dark Overlay - iOS style with reduced opacity */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -135,11 +134,10 @@ export default function App() {
               }}
               style={{ WebkitTapHighlightColor: 'transparent' }}
             />
-            
-            {/* Bottom Sheet */}
-            <BottomSheet 
-              onClose={handleSheetClose} 
-              stylistFit={stylistFit} 
+
+            <BottomSheet
+              onClose={handleSheetClose}
+              stylistFit={stylistFit}
               stylistHeroImage={stylistHeroImage}
               heartedProducts={heartedProducts}
               onToggleHeart={handleToggleHeart}
@@ -805,15 +803,16 @@ function BottomSheet({ onClose, stylistFit, stylistHeroImage, heartedProducts, o
                         {msg.chips.map((text, chipIndex) => (
                           <motion.button
                             key={chipIndex}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
+                            initial={{ opacity: 0, y: 14, scale: 0.94 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
                             transition={{
-                              delay: chipIndex * 0.03,
-                              duration: 0.25,
-                              ease: [0.25, 0.1, 0.25, 1]
+                              delay: chipIndex * 0.04,
+                              duration: 0.35,
+                              ease: [0.34, 1.56, 0.64, 1]
                             }}
+                            whileTap={{ scale: 0.98 }}
                             onClick={() => handleSuggestionClick(text)}
-                            className="bg-[#dddddd] box-border content-stretch flex flex-col gap-[8px] items-start justify-center px-[16px] py-[8px] shrink-0 active:bg-[#cccccc] active:scale-[0.98] transition-all"
+                            className="bg-[#dddddd] box-border content-stretch flex flex-col gap-[8px] items-start justify-center px-[16px] py-[8px] shrink-0"
                             style={{
                               borderTopLeftRadius: '16px',
                               borderTopRightRadius: '16px',
@@ -895,15 +894,16 @@ function BottomSheet({ onClose, stylistFit, stylistHeroImage, heartedProducts, o
               {suggestionPrompts.map((text, i) => (
                 <motion.button
                   key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 14, scale: 0.94 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{
-                    delay: i * 0.03,
-                    duration: 0.25,
-                    ease: [0.25, 0.1, 0.25, 1]
+                    delay: i * 0.04,
+                    duration: 0.35,
+                    ease: [0.34, 1.56, 0.64, 1]
                   }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={() => handleSuggestionClick(text)}
-                  className="bg-[#dddddd] box-border content-stretch flex flex-col gap-[8px] items-start justify-center px-[16px] py-[8px] shrink-0 active:bg-[#cccccc] active:scale-[0.98] transition-all"
+                  className="bg-[#dddddd] box-border content-stretch flex flex-col gap-[8px] items-start justify-center px-[16px] py-[8px] shrink-0"
                   style={{
                     borderTopLeftRadius: '16px',
                     borderTopRightRadius: '16px',

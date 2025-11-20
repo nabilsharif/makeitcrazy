@@ -21,6 +21,8 @@ import jeans18 from "../assets/jeans/Capture-2025-11-14-093906.png";
 import jeans19 from "../assets/jeans/Capture-2025-11-14-094346.png";
 import jeans20 from "../assets/jeans/Capture-2025-11-14-095027.png";
 import jeans21 from "../assets/jeans/Capture-2025-11-14-095311.png";
+// Hero image
+import heroImage from "../assets/Hero/Capture-2025-11-13-133928.png";
 // Party images
 import party1 from "../assets/party/Capture-2025-11-03-150753.png";
 import party2 from "../assets/party/Capture-2025-11-03-151104.png";
@@ -31,7 +33,7 @@ import party6 from "../assets/party/Capture-2025-11-03-151422.png";
 import party7 from "../assets/party/Capture-2025-11-03-151558.png";
 import svgPathsStylist from "./svg-0ljj0anxft";
 import svgPathsBottomNav from "./svg-nfmy3n9hug";
-import { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, CSSProperties } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
 // Product images array - only jeans for PLP (20 products = 10 rows)
@@ -285,13 +287,69 @@ function BiggerSearch() {
 
 function BiggerSearchWithQuery({ searchQuery, onSearch }: { searchQuery?: string; onSearch?: (query: string) => void }) {
   return (
-    <div className="basis-0 bg-[#eeeeee] grow h-[48px] min-h-px min-w-px relative rounded-[24px] shrink-0" data-name="Bigger Search">
-      <div className="flex flex-row items-center justify-center size-full">
-        <div className="box-border content-stretch flex h-[48px] items-center justify-center px-[8px] py-0 relative w-full">
-          <DevicesCamera />
-          <Frame17WithSearch searchQuery={searchQuery || 'Jeans'} onSearch={onSearch} />
-          <DevicesCamera1 />
+    <div
+      className="box-border content-stretch flex gap-[8px] items-center justify-center px-[8px] py-[16px] relative w-full"
+      style={{ backgroundColor: '#ffffff' }}
+      data-name="search-bar"
+    >
+      {/* Search Bar with back arrow */}
+      <div
+        className="basis-0 box-border content-stretch flex gap-[8px] grow h-[44px] items-center min-h-px min-w-px p-[4px] relative rounded-[24px] shrink-0"
+        style={{ backgroundColor: '#eeeeee' }}
+        data-name="Search Bar"
+      >
+        {/* Back Arrow */}
+        <div className="flex items-center justify-center shrink-0" style={{ width: '36px', height: '36px', marginLeft: '8px' }}>
+          <svg width="17" height="14" viewBox="0 0 17 14" fill="none">
+            <path d="M16 7H1M1 7L7 1M1 7L7 13" stroke="#2D2D2D" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
         </div>
+
+        {/* Search Text */}
+        <div className="flex-1 flex items-center">
+          <input
+            type="text"
+            value={searchQuery || 'Jeans'}
+            onChange={(e) => {}}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && onSearch) {
+                onSearch(e.currentTarget.value);
+                e.currentTarget.blur();
+              }
+            }}
+            className="w-full bg-transparent outline-none"
+            style={{
+              fontFamily: '"Futura PT Book", "Futura PT", sans-serif',
+              fontWeight: 400,
+              fontSize: '16px',
+              lineHeight: '22px',
+              letterSpacing: '0.4px',
+              color: '#666666'
+            }}
+          />
+        </div>
+      </div>
+
+      {/* AI Sparkle Button - 44px circle */}
+      <div
+        className="content-stretch flex items-center justify-center relative shrink-0 cursor-pointer"
+        style={{
+          backgroundColor: '#eeeeee',
+          borderRadius: '50%',
+          width: '44px',
+          height: '44px'
+        }}
+        data-name="AI Button"
+      >
+        {/* Sparkle icon - main star with smaller stars */}
+        <svg width="24" height="24" viewBox="0 0 16 16" fill="none">
+          {/* Main 4-pointed star */}
+          <path d="M8 2L8.89443 6.10557L13 7L8.89443 7.89443L8 12L7.10557 7.89443L3 7L7.10557 6.10557L8 2Z" fill="#6F5CFF"/>
+          {/* Top right small star */}
+          <path d="M12 1L12.4472 2.55279L14 3L12.4472 3.44721L12 5L11.5528 3.44721L10 3L11.5528 2.55279L12 1Z" fill="#6F5CFF"/>
+          {/* Bottom right small star */}
+          <path d="M13 10L13.4472 11.5528L15 12L13.4472 12.4472L13 14L12.5528 12.4472L11 12L12.5528 11.5528L13 10Z" fill="#6F5CFF"/>
+        </svg>
       </div>
     </div>
   );
@@ -386,9 +444,8 @@ function IOs() {
 
 function IOsWithQuery({ searchQuery, onSearch, heartedCount }: { searchQuery?: string; onSearch?: (query: string) => void; heartedCount?: number }) {
   return (
-    <div className="box-border content-stretch flex gap-[8px] items-center justify-center p-[8px] relative shrink-0 w-[390px]" data-name="iOS">
+    <div className="box-border content-stretch flex items-center justify-center relative shrink-0 w-[390px]" data-name="iOS">
       <BiggerSearchWithQuery searchQuery={searchQuery} onSearch={onSearch} />
-      <Frame18 heartedCount={heartedCount} />
     </div>
   );
 }
@@ -453,7 +510,7 @@ function GeneralAsos() {
     <div className="relative shrink-0 size-[44px]" data-name="general/asos">
       <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 44 44">
         <g id="general/asos">
-          <path d={svgPaths.p38a22c80} fill="#2D2D2D" id="Combined Shape" />
+          <path d={svgPaths.p38a22c80} fill="#8D8D8D" id="Combined Shape" />
         </g>
       </svg>
     </div>
@@ -477,8 +534,23 @@ function GeneralBag() {
     <div className="relative shrink-0 size-[44px]" data-name="general/bag">
       <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 44 44">
         <g id="general/bag">
-          <path clipRule="evenodd" d={svgPaths.pfa7b000} fill="#2D2D2D" fillRule="evenodd" id="web/icons/general/bag" />
+          <path clipRule="evenodd" d={svgPaths.pfa7b000} fill="#8D8D8D" fillRule="evenodd" id="web/icons/general/bag" />
         </g>
+      </svg>
+    </div>
+  );
+}
+
+function TabBarHeart() {
+  return (
+    <div className="relative shrink-0 size-[44px]" data-name="product/save-for-later">
+      <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 44 44">
+        <path
+          d={svgPaths.p3717cf00}
+          stroke="#8D8D8D"
+          strokeWidth="2"
+          fill="none"
+        />
       </svg>
     </div>
   );
@@ -489,7 +561,7 @@ function MyAccountMyAccount() {
     <div className="relative shrink-0 size-[44px]" data-name="my-account/my-account">
       <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 44 44">
         <g id="my-account/my-account">
-          <path clipRule="evenodd" d={svgPaths.p4866a80} fill="#2D2D2D" fillRule="evenodd" id="web/icons/my-account/my-account" />
+          <path clipRule="evenodd" d={svgPaths.p4866a80} fill="#8D8D8D" fillRule="evenodd" id="web/icons/my-account/my-account" />
         </g>
       </svg>
     </div>
@@ -525,20 +597,20 @@ function MyAccountMyAccount1() {
 
 function IOsTabBar() {
   return (
-    <div className="absolute bg-white box-border content-stretch flex h-[44px] items-center justify-between left-0 px-[12px] py-0 top-0 w-[390px]" data-name="iOS/tab-bar">
+    <div className="absolute bg-white box-border content-stretch flex h-[44px] items-center justify-between left-0 px-[12px] py-0 top-0 w-[390px]" style={{ zIndex: 50 }} data-name="iOS/tab-bar">
       <div aria-hidden="true" className="absolute border-[#dddddd] border-[1px_0px_0px] border-solid bottom-0 left-0 pointer-events-none right-0 top-[-1px]" />
       <GeneralAsos />
       <GeneralBrowse />
       <GeneralBag />
+      <TabBarHeart />
       <MyAccountMyAccount />
-      <MyAccountMyAccount1 />
     </div>
   );
 }
 
 function IOsHomeIndicator() {
   return (
-    <div className="absolute bg-white h-[34px] left-0 top-[44px] w-[390px]" data-name="iOS/home-indicator">
+    <div className="absolute bg-white h-[34px] left-0 top-[44px] w-[390px]" style={{ zIndex: 50 }} data-name="iOS/home-indicator">
       <div className="absolute bg-black bottom-[8px] h-[5px] left-1/2 rounded-[100px] translate-x-[-50%] w-[134px]" data-name="Home Indicator" />
     </div>
   );
@@ -959,144 +1031,500 @@ function Row3WithState({ heartedProducts, onToggleHeart }: { heartedProducts: Se
   );
 }
 
-// Stylist Inline Component - simplified lazy-load trigger
+// ============================================
+// AI THINKING SEQUENCE COMPONENTS
+// ============================================
+
+// Array of thinking lines for the fake AI
+const THINKING_LINES = [
+  "Hold on… fixing your denim crisis.",
+  "One sec — rescuing you from bad jeans.",
+  "Scrolling past the mistakes so you don't have to.",
+  "Hang on… eliminating the tragic options."
+];
+
+// Inline styles for the thinking bubble
+const thinkingBubbleStyle: CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  padding: "10px 16px",
+  borderTopLeftRadius: "16px",
+  borderTopRightRadius: "16px",
+  borderBottomRightRadius: "0px",
+  borderBottomLeftRadius: "16px",
+  backgroundColor: "#000000",
+  color: "#FFFFFF",
+  fontSize: "13px",
+  fontWeight: 400,
+  boxShadow: "0 8px 20px rgba(0,0,0,0.25)",
+  fontFamily: '"Futura PT Book", "Futura PT", sans-serif',
+  letterSpacing: "0.3px"
+};
+
+// ThinkingSequence Component - Shows typewriter effect for AI thinking
+function ThinkingSequence({
+  lines,
+  onComplete
+}: {
+  lines: string[];
+  onComplete: () => void;
+}) {
+  const [currentLineIndex, setCurrentLineIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState("");
+  const [isVisible, setIsVisible] = useState(true);
+
+  useEffect(() => {
+    // All lines complete
+    if (currentLineIndex >= lines.length) {
+      const completeTimer = setTimeout(() => {
+        onComplete();
+      }, 400);
+      return () => clearTimeout(completeTimer);
+    }
+
+    const currentLine = lines[currentLineIndex];
+
+    // State 1: Still typing characters
+    if (displayedText.length < currentLine.length) {
+      const typingTimer = setTimeout(() => {
+        setDisplayedText(currentLine.slice(0, displayedText.length + 1));
+      }, 50); // 50ms per character
+      return () => clearTimeout(typingTimer);
+    }
+
+    // State 2: Typing complete, need to fade out after hold
+    if (isVisible) {
+      const holdTimer = setTimeout(() => {
+        setIsVisible(false);
+      }, 700); // Hold for 700ms after typing
+      return () => clearTimeout(holdTimer);
+    }
+
+    // State 3: Faded out, move to next line
+    const nextLineTimer = setTimeout(() => {
+      setCurrentLineIndex(currentLineIndex + 1);
+      setDisplayedText("");
+      setIsVisible(true);
+    }, 300); // Wait for fade out animation
+    return () => clearTimeout(nextLineTimer);
+
+  }, [currentLineIndex, displayedText, isVisible, lines, onComplete]);
+
+  if (currentLineIndex >= lines.length) {
+    return null;
+  }
+
+  const isTyping = displayedText.length < (lines[currentLineIndex]?.length || 0);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{
+        opacity: isVisible ? 1 : 0
+      }}
+      transition={{ duration: 0.25 }}
+    >
+      <div style={thinkingBubbleStyle}>
+        {displayedText}
+        {isTyping && (
+          <span style={{
+            opacity: 0.7,
+            marginLeft: '2px'
+          }}>|</span>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
+// DenimEraEntry Component - Manages the thinking -> hero transition
+function DenimEraEntry({
+  onTileClick,
+  onLazyClick
+}: {
+  onTileClick?: (fit: string, image: string) => void;
+  onLazyClick?: () => void;
+}) {
+  const [phase, setPhase] = useState<"thinking" | "ready">("thinking");
+
+  return (
+    <>
+      {/* Floating thinking bubble - positioned above tab bar */}
+      <AnimatePresence>
+        {phase === "thinking" && (
+          <div
+            style={{
+              position: 'fixed',
+              bottom: '100px',
+              left: 0,
+              right: 0,
+              display: 'flex',
+              justifyContent: 'center',
+              zIndex: 100
+            }}
+          >
+            <motion.div
+              key="thinking-toast"
+              initial={{ opacity: 0, scale: 0.94, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 10 }}
+              transition={{ duration: 0.35, ease: [0.34, 1.56, 0.64, 1] }}
+              style={{
+                transformOrigin: 'center'
+              }}
+            >
+              <ThinkingSequence
+                lines={THINKING_LINES}
+                onComplete={() => setPhase("ready")}
+              />
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Hero content - shows after thinking completes */}
+      {phase === "ready" && (
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.5,
+            ease: [0.4, 0.0, 0.2, 1]
+          }}
+          onAnimationStart={() => {
+            // Scroll the component into view when it appears
+            setTimeout(() => {
+              const element = document.querySelector('[data-stylist-hero]');
+              if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+            }, 100);
+          }}
+          data-stylist-hero
+        >
+          <StylistInlineAnimated
+            onTileClick={onTileClick}
+            onLazyClick={onLazyClick}
+          />
+        </motion.div>
+      )}
+    </>
+  );
+}
+
+// ============================================
+// END AI THINKING SEQUENCE COMPONENTS
+// ============================================
+
+// Stylist Inline Component - "Denim era activated" design
 function StylistInlineAnimated({ onTileClick, onLazyClick }: { onTileClick?: (fit: string, image: string) => void; onLazyClick?: () => void }) {
-  const productImages = [
-    { img: img2085827061Burgundycheck, label: 'Straight leg', fit: 'straight' },
-    { img: img2085827061Burgundycheck1, label: 'Flair jeans', fit: 'flair' },
-    { img: img2085827061Burgundycheck2, label: 'Barrel jeans', fit: 'barrel' },
+  const chips = [
+    'Going out (again?)',
+    'Chill day… sure',
+    'Straight heat',
+    'Topshop fix',
+    'Baggy cute',
+    'Date night panic',
+    'ASOS DESIGN fav',
+    'Wide-leg win',
+    'Pull&Bear vibe',
+    'Comfy but fit',
+    'Work-ish (good luck)',
+    'Snatched pls',
+    'Weekend chaos',
+    'New Look pick',
+    'Good denim only'
   ];
 
   return (
-    <div className="relative shrink-0 w-full overflow-hidden pb-[100px]">
-      <div className="box-border content-stretch flex flex-col gap-[0px] items-start px-[2px] py-[16px] w-full">
-        {/* Header with animated halo, sparkle icon badge, title, and trending pill */}
-        <motion.button
-          onClick={onLazyClick}
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ 
-            duration: 0.4,
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: 0.4,
+        ease: [0.4, 0.0, 0.2, 1]
+      }}
+      className="relative shrink-0 w-full"
+      style={{
+        paddingTop: '40px',
+        paddingBottom: '40px',
+        paddingLeft: '16px',
+        paddingRight: '16px',
+        marginBottom: '40px'
+      }}
+    >
+      <div className="flex flex-col gap-[8px] items-center w-full">
+        {/* Title - bounce animation */}
+        <motion.h2
+          initial={{ opacity: 0, y: 14, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{
+            duration: 0.35,
             delay: 0,
-            ease: [0.4, 0.0, 0.2, 1]
+            ease: [0.34, 1.56, 0.64, 1]
+          }}
+          style={{
+            fontFamily: '"Futura PT", sans-serif',
+            fontWeight: 800,
+            fontSize: '24px',
+            color: '#000000',
+            letterSpacing: '0.8px',
+            textAlign: 'center'
+          }}
+        >
+          Your thumb is tired.
+        </motion.h2>
+
+        {/* Subtitle - bounce animation */}
+        <motion.p
+          initial={{ opacity: 0, y: 14, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{
+            duration: 0.35,
+            delay: 0.15,
+            ease: [0.34, 1.56, 0.64, 1]
+          }}
+          style={{
+            fontFamily: '"Futura PT Book", "Futura PT", sans-serif',
+            fontWeight: 400,
+            fontSize: '14px',
+            color: '#666666',
+            letterSpacing: '0.4px',
+            lineHeight: '20px',
+            textAlign: 'center'
+          }}
+        >
+          The Stylist isn't.
+        </motion.p>
+
+        {/* Animated gradient background - edge to edge with fade to white */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{
+            opacity: 1,
+            scale: 1,
+            backgroundPosition: ['0% 0%', '50% 100%', '100% 50%', '50% 0%', '0% 50%', '0% 0%']
+          }}
+          transition={{
+            opacity: { duration: 0.35, delay: 0.3, ease: [0.34, 1.56, 0.64, 1] },
+            scale: { duration: 0.35, delay: 0.3, ease: [0.34, 1.56, 0.64, 1] },
+            backgroundPosition: {
+              duration: 6,
+              repeat: Infinity,
+              ease: 'easeInOut'
+            }
+          }}
+          className="relative w-full overflow-hidden"
+          style={{
+            background: 'linear-gradient(135deg, #FFE5E0 0%, #FFF5F0 25%, #FFFFFF 50%, #FFE0F0 75%, #FFE5E0 100%)',
+            backgroundSize: '400% 400%',
+            minHeight: '300px',
+            marginLeft: '-16px',
+            marginRight: '-16px',
+            width: 'calc(100% + 32px)'
+          }}
+        >
+          {/* Hero image centered on gradient */}
+          <motion.img
+            src={heroImage}
+            alt="Denim stylist"
+            initial={{ opacity: 0, y: 14, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{
+              duration: 0.35,
+              delay: 0.5,
+              ease: [0.34, 1.56, 0.64, 1]
+            }}
+            style={{
+              width: '280px',
+              height: 'auto',
+              objectFit: 'contain',
+              objectPosition: 'center',
+              margin: '0 auto',
+              display: 'block',
+              position: 'relative',
+              zIndex: 10
+            }}
+          />
+          {/* Top fade overlay - white to transparent */}
+          <div
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              height: '60px',
+              background: 'linear-gradient(to bottom, #FFFFFF 0%, transparent 100%)',
+              pointerEvents: 'none'
+            }}
+          />
+          {/* Bottom fade overlay - transparent to white */}
+          <div
+            style={{
+              position: 'absolute',
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: '60px',
+              background: 'linear-gradient(to top, #FFFFFF 0%, transparent 100%)',
+              pointerEvents: 'none'
+            }}
+          />
+        </motion.div>
+
+
+        {/* Chips - bounce in then scroll */}
+        <div
+          style={{
+            width: '100%',
+            overflow: 'hidden',
+            marginLeft: '-16px',
+            marginRight: '-16px',
+            width: 'calc(100% + 32px)'
+          }}
+        >
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{
+              opacity: 1,
+              x: [0, '-50%']
+            }}
+            transition={{
+              opacity: { duration: 0.3, delay: 0.7 },
+              x: {
+                duration: 180,
+                repeat: Infinity,
+                ease: 'linear',
+                repeatType: 'loop',
+                delay: 2.5
+              }
+            }}
+            style={{
+              display: 'flex',
+              gap: '8px',
+              paddingLeft: '16px',
+              paddingRight: '16px',
+              width: 'max-content'
+            }}
+          >
+            {[...chips, ...chips, ...chips, ...chips].map((chip, index) => (
+              <motion.button
+                key={index}
+                initial={{ opacity: 0, y: 14, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{
+                  duration: 0.35,
+                  delay: 0.7 + index * 0.04,
+                  ease: [0.34, 1.56, 0.64, 1]
+                }}
+                whileTap={{ scale: 0.98 }}
+                onClick={onLazyClick}
+                style={{
+                  padding: '8px 16px',
+                  backgroundColor: '#2D2D2D',
+                  borderTopLeftRadius: '16px',
+                  borderTopRightRadius: '16px',
+                  borderBottomRightRadius: '0px',
+                  borderBottomLeftRadius: '16px',
+                  color: '#FFFFFF',
+                  fontSize: '14px',
+                  fontFamily: '"Futura PT", sans-serif',
+                  fontWeight: 400,
+                  letterSpacing: '0.8px',
+                  cursor: 'pointer',
+                  border: 'none',
+                  flexShrink: 0
+                }}
+              >
+                {chip}
+              </motion.button>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* Input Bar - below chips */}
+        <motion.div
+          initial={{ opacity: 0, y: 14, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{
+            duration: 0.35,
+            delay: 1.5,
+            ease: [0.34, 1.56, 0.64, 1]
           }}
           whileTap={{ scale: 0.98 }}
-          className="content-stretch flex items-center px-[8px] pb-[8px] relative w-full cursor-pointer"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (onLazyClick) {
+              onLazyClick();
+            }
+          }}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            backgroundColor: '#000000',
+            borderRadius: '46px',
+            paddingLeft: '20px',
+            paddingRight: '8px',
+            paddingTop: '8px',
+            paddingBottom: '8px',
+            marginTop: '16px',
+            marginLeft: '16px',
+            marginRight: '16px',
+            boxSizing: 'border-box',
+            cursor: 'pointer'
+          }}
         >
-          {/* Animated gradient halo (container with overflow) */}
-          <div className="relative mr-[8px]">
-            {/* Rotating gradient halo behind */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{
-                duration: 8,
-                repeat: Infinity,
-                ease: "linear"
-              }}
-              className="absolute inset-[-6px] rounded-full opacity-60 blur-md"
-              style={{
-                background: 'conic-gradient(from 0deg, #FFD1CC, #FFE5E0, #D4F0E8, #FFE0F0, #FFD1CC)'
-              }}
-            />
-            
-            {/* White circular badge with sparkle */}
-            <div className="relative bg-white rounded-full size-[32px] flex items-center justify-center shadow-[0_2px_12px_rgba(0,0,0,0.08)]">
-              <div className="size-[18px]">
-                <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 23 23">
-                  <path d={svgPathsBottomNav.p127e6000} fill="#2D2D2D" />
-                  <g>
-                    <path d="M19.1667 1.91854V5.75187Z" fill="#D9D9D9" />
-                    <path d="M19.1667 1.91854V5.75187" stroke="#2D2D2D" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.4375" />
-                  </g>
-                  <g>
-                    <path d="M21.0833 3.83333H17.25Z" fill="#D9D9D9" />
-                    <path d="M21.0833 3.83333H17.25" stroke="#2D2D2D" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.4375" />
-                  </g>
-                  <path d={svgPathsBottomNav.p2d531400} fill="#2D2D2D" />
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <p className="font-futura font-extrabold leading-[24px] not-italic relative shrink-0 text-[#2d2d2d] text-[16px] tracking-[0.8px] flex-1">
-            Your stylist's ready to help 👀
-          </p>
-          
-          {/* Trending now pill - fades in after header */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ 
-              duration: 0.25,
-              delay: 0.1,
-              ease: [0.4, 0.0, 0.2, 1]
+          <input
+            type="text"
+            placeholder="Vibe me a random fit..."
+            readOnly
+            style={{
+              flex: '1 1 auto',
+              fontFamily: '"Futura PT Book", "Futura PT", sans-serif',
+              fontWeight: 400,
+              backgroundColor: 'transparent',
+              outline: 'none',
+              border: 'none',
+              fontSize: '16px',
+              letterSpacing: '0.4px',
+              lineHeight: '22px',
+              color: '#FFFFFF',
+              minWidth: 0,
+              cursor: 'pointer',
+              pointerEvents: 'none'
             }}
-            className="bg-[#f8f8f8] border border-[#e0e0e0] rounded-full px-[10px] py-[4px] ml-[8px] shrink-0"
+          />
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+              background: 'linear-gradient(254deg, #FFC9C6 -19.2%, #FFE3C6 49.04%, #B2A8FF 111.02%)',
+              borderRadius: '32px',
+              width: '40px',
+              height: '40px',
+              cursor: 'pointer',
+              pointerEvents: 'none'
+            }}
           >
-            <p className="font-futura font-extrabold text-[10px] text-[#2d2d2d] tracking-[0.8px] uppercase leading-[14px]">
-              Tap to chat
-            </p>
-          </motion.div>
-        </motion.button>
-
-        {/* Paragraph */}
-        <motion.div 
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ 
-            duration: 0.4,
-            delay: 0.06,
-            ease: [0.4, 0.0, 0.2, 1]
-          }}
-          className="box-border content-stretch flex flex-col gap-[8px] items-start justify-center px-[16px] py-[8px] relative w-full"
-        >
-          <p className="font-futura font-normal leading-[normal] not-italic text-[14px] text-black tracking-[0.5442px]">
-            Straight, flared or barrel — the fits everyone's backing this week. Clean lines, relaxed shapes, and that 'I didn't even try' finish. Pick one and pretend it was your idea.
-          </p>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D2D2D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ pointerEvents: 'none' }}>
+              <path d="m5 12 7-7 7 7"/>
+              <path d="M12 19V5"/>
+            </svg>
+          </div>
         </motion.div>
-
-        {/* Image Carousel with enhanced card styling */}
-        <motion.div 
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ 
-            duration: 0.4,
-            delay: 0.12,
-            ease: [0.4, 0.0, 0.2, 1]
-          }}
-          className="content-stretch flex gap-[16px] items-center overflow-x-auto px-[8px] py-[16px] relative w-full"
-        >
-          {productImages.map((product, index) => (
-            <motion.button 
-              key={index}
-              initial={{ opacity: 0, y: 40, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{
-                duration: 0.4,
-                delay: 0.18 + (index * 0.08),
-                ease: [0.4, 0.0, 0.2, 1]
-              }}
-              whileTap={{ scale: 0.98 }}
-              whileHover={{ 
-                y: -4,
-                transition: { duration: 0.2 }
-              }}
-              onClick={() => onTileClick && onTileClick(product.fit, product.img)}
-              className="relative h-[356px] shrink-0 w-[280px] cursor-pointer transition-all"
-            >
-              <img alt="" className="absolute inset-0 max-w-none object-50%-50% object-contain pointer-events-none size-full" src={product.img} />
-              
-              {/* Enhanced pill CTA with stronger shadow */}
-              <div className="absolute bg-white box-border content-stretch flex gap-[8px] h-[44px] items-center justify-center left-[16px] p-[8px] rounded-[24px] top-[297px] w-[248px] shadow-[0_4px_16px_rgba(0,0,0,0.12)]">
-                <p className="basis-0 font-futura font-extrabold grow leading-[20px] min-h-px min-w-px not-italic relative shrink-0 text-[14px] text-black text-center tracking-[1.2px] uppercase">
-                  {product.label}
-                </p>
-              </div>
-            </motion.button>
-          ))}
-        </motion.div>
+        <style>{`
+          input::placeholder {
+            color: #999999 !important;
+            opacity: 1 !important;
+          }
+        `}</style>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -1301,10 +1729,11 @@ export function IOs1WithProps({ searchQuery, onSearch, onStylistTileClick, heart
       if (isAtBottom && !lazyTriggeredRef.current) {
         lazyTriggeredRef.current = true;
         setShowStylistSection(true);
-        // Trigger the bottom sheet to open in peek mode
-        if (onLazyLoadTrigger) {
+        // Trigger the bottom sheet to open in peek mode - DISABLED
+        // Only opens when user taps the input bar
+        /* if (onLazyLoadTrigger) {
           onLazyLoadTrigger();
-        }
+        } */
       }
       
       // Detect scroll direction
@@ -1398,40 +1827,10 @@ export function IOs1WithProps({ searchQuery, onSearch, onStylistTileClick, heart
         ))}
 
         {showStylistSection && (
-          <motion.button
-            onClick={handleStylistLazyClick}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ 
-              duration: 0.4,
-              ease: [0.4, 0.0, 0.2, 1]
-            }}
-            whileTap={{ scale: 0.98 }}
-            className="w-full flex items-center justify-center py-[32px] cursor-pointer mb-[100px]"
-          >
-            <div className="flex flex-col items-center gap-[12px]">
-              <div className="flex gap-[8px]">
-                {[0, 1, 2].map((i) => (
-                  <motion.div
-                    key={i}
-                    animate={{
-                      opacity: [0.3, 1, 0.3],
-                    }}
-                    transition={{
-                      duration: 1.5,
-                      repeat: Infinity,
-                      delay: i * 0.2,
-                      ease: "easeInOut"
-                    }}
-                    className="w-[8px] h-[8px] bg-[#666] rounded-full"
-                  />
-                ))}
-              </div>
-              <p className="font-futura font-normal text-[14px] text-[#666] tracking-[0.5px]">
-                Loading more...
-              </p>
-            </div>
-          </motion.button>
+          <DenimEraEntry
+            onTileClick={onStylistTileClick}
+            onLazyClick={handleStylistLazyClick}
+          />
         )}
       </div>
       <div className="absolute bottom-0 left-0 w-full">
