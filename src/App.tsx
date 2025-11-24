@@ -554,14 +554,14 @@ function BottomSheet({ onClose, stylistFit, stylistHeroImage, heartedProducts, o
           restDelta: 0.001,
           restSpeed: 0.001
         }}
-        className="absolute left-0 bottom-0 bg-white overflow-hidden rounded-tl-[16px] rounded-tr-[16px] w-[390px] z-50 shadow-[0_-10px_40px_rgba(0,0,0,0.15)] flex flex-col"
-        style={{ touchAction: 'none', paddingTop: '8px' }}
+        className="absolute left-0 bottom-0 bg-white overflow-hidden w-[390px] z-50 shadow-[0_-10px_40px_rgba(0,0,0,0.15)] flex flex-col"
+        style={{ touchAction: 'none', paddingTop: '8px', borderRadius: '20px 20px 0 0' }}
       >
       {/* Fixed Header Section - top area */}
       <div
         className="flex-shrink-0 flex flex-col gap-[16px] px-[16px]"
         style={{
-          borderRadius: '16px 16px 0 0',
+          borderRadius: '20px 20px 0 0',
           borderBottom: '1px solid #EEEEEE',
           background: '#FFF',
           paddingBottom: '16px'

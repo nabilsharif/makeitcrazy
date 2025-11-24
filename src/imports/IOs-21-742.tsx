@@ -23,6 +23,13 @@ import jeans20 from "../assets/jeans/Capture-2025-11-14-095027.png";
 import jeans21 from "../assets/jeans/Capture-2025-11-14-095311.png";
 // Hero image
 import heroImage from "../assets/Hero/Capture-2025-11-13-133928.png";
+// VTO hero looks - for auto-rotation
+import look1 from "../assets/VTO/Capture-2025-11-13-133928 4.png";
+import look2 from "../assets/VTO/Capture-2025-11-13-133928 5.png";
+import look3 from "../assets/VTO/Capture-2025-11-13-133928 6.png";
+import look4 from "../assets/VTO/Capture-2025-11-13-133928 7.png";
+import look5 from "../assets/VTO/Capture-2025-11-13-133928 9.png";
+import look6 from "../assets/VTO/Capture-2025-11-13-133928 10.png";
 // Party images
 import party1 from "../assets/party/Capture-2025-11-03-150753.png";
 import party2 from "../assets/party/Capture-2025-11-03-151104.png";
@@ -36,11 +43,56 @@ import svgPathsBottomNav from "./svg-nfmy3n9hug";
 import React, { useState, useEffect, useRef, CSSProperties } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
-// Product images array - only jeans for PLP (20 products = 10 rows)
+// Product images array - only jeans for PLP (36 products = 18 rows for testing scroll)
 const productImages = [
   jeans1, jeans2, jeans3, jeans4, jeans5, jeans6, jeans7,
   jeans8, jeans9, jeans10, jeans11, jeans12, jeans13, jeans14,
-  jeans15, jeans16, jeans17, jeans18, jeans19, jeans20
+  jeans15, jeans16, jeans17, jeans18, jeans19, jeans20,
+  // Duplicated for more scroll content
+  jeans1, jeans2, jeans3, jeans4, jeans5, jeans6, jeans7,
+  jeans8, jeans9, jeans10, jeans11, jeans12, jeans13, jeans14,
+  jeans15, jeans16
+];
+
+// Realistic product descriptions for jeans
+const productDescriptions = [
+  "ASOS DESIGN baggy jeans in vintage mid wash blue",
+  "Topshop straight leg jeans in black wash",
+  "Pull&Bear wide leg jeans in dark blue denim",
+  "New Look high waist mom jeans in light blue",
+  "ASOS DESIGN slim fit jeans with rips in mid wash",
+  "Stradivarius flare jeans in ecru with contrast stitching",
+  "Bershka cargo jeans with pockets in washed black",
+  "Monki Kimomo high waist straight leg jeans in blue",
+  "Weekday Row organic cotton straight jeans blue",
+  "COLLUSION x014 dad jeans in vintage mid wash",
+  "Levi's 501 original fit jeans in light indigo flat finish",
+  "Dr Denim Nora high rise straight leg jeans in retro sky blue",
+  "Noisy May Petite mom jeans with stretch in light blue",
+  "Missguided high waist wide leg jeans in blue",
+  "Urban Bliss ripped mom jeans in vintage wash",
+  "Pieces high waisted tapered jeans in mid blue wash",
+  "River Island Molly mid rise jeans in dark auth blue",
+  "Mango straight leg jeans with organic cotton in black",
+  "JDY high waist wide leg jeans in light blue",
+  "Vero Moda straight leg jeans in medium blue denim"
+];
+
+// Realistic price variations
+const productPrices = [
+  "£32.00", "£28.00", "£35.00", "£25.00", "£38.00",
+  "£30.00", "£42.00", "£36.00", "£29.00", "£33.00",
+  "£45.00", "£40.00", "£27.00", "£31.00", "£34.00",
+  "£26.00", "£39.00", "£35.00", "£28.00", "£30.00"
+];
+
+// Rotating CTA text for input pills
+const ctaLines = [
+  "Pick my date-night outfit…",
+  "Sort my going-out look…",
+  "Find me something effortlessly good…",
+  "Fix my jeans crisis…",
+  "Give me today's main-character fit…"
 ];
 
 // Dynamic ProductCard component
@@ -1039,8 +1091,7 @@ function Row3WithState({ heartedProducts, onToggleHeart }: { heartedProducts: Se
 const THINKING_LINES = [
   "Hold on… fixing your denim crisis.",
   "One sec — rescuing you from bad jeans.",
-  "Scrolling past the mistakes so you don't have to.",
-  "Hang on… eliminating the tragic options."
+  "Scrolling past the mistakes so you don't have to."
 ];
 
 // Inline styles for the thinking bubble
@@ -1062,7 +1113,7 @@ const thinkingBubbleStyle: CSSProperties = {
   letterSpacing: "0.3px"
 };
 
-// ThinkingSequence Component - Shows typewriter effect for AI thinking
+// ThinkingSequence Component - Shows typewriter effect for AI thinking with delete
 function ThinkingSequence({
   lines,
   onComplete
@@ -1072,7 +1123,7 @@ function ThinkingSequence({
 }) {
   const [currentLineIndex, setCurrentLineIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
-  const [isVisible, setIsVisible] = useState(true);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     // All lines complete
@@ -1085,101 +1136,159 @@ function ThinkingSequence({
 
     const currentLine = lines[currentLineIndex];
 
-    // State 1: Still typing characters
-    if (displayedText.length < currentLine.length) {
+    // State 1: Typing characters
+    if (!isDeleting && displayedText.length < currentLine.length) {
       const typingTimer = setTimeout(() => {
         setDisplayedText(currentLine.slice(0, displayedText.length + 1));
       }, 50); // 50ms per character
       return () => clearTimeout(typingTimer);
     }
 
-    // State 2: Typing complete, need to fade out after hold
-    if (isVisible) {
+    // State 2: Typing complete, hold before deleting
+    if (!isDeleting && displayedText.length === currentLine.length) {
       const holdTimer = setTimeout(() => {
-        setIsVisible(false);
-      }, 700); // Hold for 700ms after typing
+        setIsDeleting(true);
+      }, 500); // Hold for 500ms after typing
       return () => clearTimeout(holdTimer);
     }
 
-    // State 3: Faded out, move to next line
-    const nextLineTimer = setTimeout(() => {
-      setCurrentLineIndex(currentLineIndex + 1);
-      setDisplayedText("");
-      setIsVisible(true);
-    }, 300); // Wait for fade out animation
-    return () => clearTimeout(nextLineTimer);
+    // State 3: Deleting characters
+    if (isDeleting && displayedText.length > 0) {
+      const deleteTimer = setTimeout(() => {
+        setDisplayedText(displayedText.slice(0, -1));
+      }, 30); // 30ms per character (faster delete)
+      return () => clearTimeout(deleteTimer);
+    }
 
-  }, [currentLineIndex, displayedText, isVisible, lines, onComplete]);
+    // State 4: Deleted, move to next line
+    if (isDeleting && displayedText.length === 0) {
+      const nextLineTimer = setTimeout(() => {
+        setCurrentLineIndex(currentLineIndex + 1);
+        setIsDeleting(false);
+      }, 200); // Brief pause before next line
+      return () => clearTimeout(nextLineTimer);
+    }
+
+  }, [currentLineIndex, displayedText, isDeleting, lines, onComplete]);
 
   if (currentLineIndex >= lines.length) {
     return null;
   }
 
-  const isTyping = displayedText.length < (lines[currentLineIndex]?.length || 0);
+  const showCursor = displayedText.length > 0;
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{
-        opacity: isVisible ? 1 : 0
-      }}
-      transition={{ duration: 0.25 }}
-    >
-      <div style={thinkingBubbleStyle}>
-        {displayedText}
-        {isTyping && (
-          <span style={{
-            opacity: 0.7,
-            marginLeft: '2px'
-          }}>|</span>
-        )}
-      </div>
-    </motion.div>
+    <div style={thinkingBubbleStyle}>
+      {displayedText}
+      {showCursor && (
+        <span style={{
+          opacity: 0.7,
+          marginLeft: '2px'
+        }}>|</span>
+      )}
+    </div>
   );
 }
 
 // DenimEraEntry Component - Manages the thinking -> hero transition
 function DenimEraEntry({
   onTileClick,
-  onLazyClick
+  onLazyClick,
+  onThinkingStart,
+  onThinkingComplete,
+  showInputBar = true
 }: {
   onTileClick?: (fit: string, image: string) => void;
   onLazyClick?: () => void;
+  onThinkingStart?: () => void;
+  onThinkingComplete?: () => void;
+  showInputBar?: boolean;
 }) {
   const [phase, setPhase] = useState<"thinking" | "ready">("thinking");
+
+  // Notify parent when thinking starts
+  useEffect(() => {
+    if (phase === "thinking" && onThinkingStart) {
+      onThinkingStart();
+    } else if (phase === "ready" && onThinkingComplete) {
+      onThinkingComplete();
+    }
+  }, [phase, onThinkingStart, onThinkingComplete]);
 
   return (
     <>
       {/* Floating thinking bubble - positioned above tab bar */}
       <AnimatePresence>
         {phase === "thinking" && (
-          <div
-            style={{
-              position: 'fixed',
-              bottom: '100px',
-              left: 0,
-              right: 0,
-              display: 'flex',
-              justifyContent: 'center',
-              zIndex: 100
-            }}
-          >
-            <motion.div
-              key="thinking-toast"
-              initial={{ opacity: 0, scale: 0.94, y: 14 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 10 }}
-              transition={{ duration: 0.35, ease: [0.34, 1.56, 0.64, 1] }}
+          <>
+            {/* NEW: Fake loading bar */}
+            <div
               style={{
-                transformOrigin: 'center'
+                position: 'fixed',
+                bottom: '180px',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                width: '200px',
+                zIndex: 101
               }}
             >
-              <ThinkingSequence
-                lines={THINKING_LINES}
-                onComplete={() => setPhase("ready")}
-              />
-            </motion.div>
-          </div>
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 10 }}
+                transition={{ duration: 0.3 }}
+                style={{
+                  width: '100%',
+                  height: '4px',
+                  backgroundColor: '#EEEEEE',
+                  borderRadius: '2px',
+                  overflow: 'hidden'
+                }}
+              >
+                <motion.div
+                  initial={{ width: '0%' }}
+                  animate={{ width: '100%' }}
+                  transition={{
+                    duration: 13,
+                    ease: 'linear'
+                  }}
+                  style={{
+                    height: '100%',
+                    background: 'linear-gradient(90deg, #2D2D2D 0%, #666666 100%)',
+                    borderRadius: '2px'
+                  }}
+                />
+              </motion.div>
+            </div>
+
+            <div
+              style={{
+                position: 'fixed',
+                bottom: '100px',
+                left: 0,
+                right: 0,
+                display: 'flex',
+                justifyContent: 'center',
+                zIndex: 101
+              }}
+            >
+              <motion.div
+                key="thinking-toast"
+                initial={{ opacity: 0, scale: 0.94, y: 14 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94, y: 10 }}
+                transition={{ duration: 0.35, ease: [0.34, 1.56, 0.64, 1] }}
+                style={{
+                  transformOrigin: 'center'
+                }}
+              >
+                <ThinkingSequence
+                  lines={THINKING_LINES}
+                  onComplete={() => setPhase("ready")}
+                />
+              </motion.div>
+            </div>
+          </>
         )}
       </AnimatePresence>
 
@@ -1193,19 +1302,20 @@ function DenimEraEntry({
             ease: [0.4, 0.0, 0.2, 1]
           }}
           onAnimationStart={() => {
-            // Scroll the component into view when it appears
+            // Scroll to inline stylist section when it appears
             setTimeout(() => {
               const element = document.querySelector('[data-stylist-hero]');
               if (element) {
                 element.scrollIntoView({ behavior: 'smooth', block: 'center' });
               }
-            }, 100);
+            }, 150);
           }}
           data-stylist-hero
         >
           <StylistInlineAnimated
             onTileClick={onTileClick}
             onLazyClick={onLazyClick}
+            showInputBar={showInputBar}
           />
         </motion.div>
       )}
@@ -1217,8 +1327,134 @@ function DenimEraEntry({
 // END AI THINKING SEQUENCE COMPONENTS
 // ============================================
 
+// NEW: Docked Input Pill Component - floats above bottom nav
+function DockedInputPill({ onLazyClick }: { onLazyClick?: () => void }) {
+  const [ctaIndex, setCtaIndex] = useState(0);
+  const [isFirstRender, setIsFirstRender] = useState(true);
+
+  useEffect(() => {
+    // Mark first render complete after mount
+    setIsFirstRender(false);
+
+    const intervalId = window.setInterval(() => {
+      setCtaIndex(prev => (prev + 1) % ctaLines.length);
+    }, 3000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20, scale: 0.95 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 20, scale: 0.95 }}
+      transition={{
+        duration: 0.3,
+        ease: [0.4, 0.0, 0.2, 1]
+      }}
+      style={{
+        position: 'fixed',
+        left: '9px',
+        right: '9px',
+        bottom: '100px', // 78px nav + 22px spacing
+        zIndex: 50,
+        display: 'flex',
+        justifyContent: 'center',
+        pointerEvents: 'none' // Allows scroll to pass through
+      }}
+    >
+      <motion.div
+        whileTap={{ scale: 0.98 }}
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (onLazyClick) {
+            onLazyClick();
+          }
+        }}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          backgroundColor: '#000000',
+          borderRadius: '64px',
+          paddingLeft: '24px',
+          paddingRight: '8px',
+          paddingTop: '8px',
+          paddingBottom: '8px',
+          boxShadow: '0 8px 24px rgba(0,0,0,0.25)',
+          cursor: 'pointer',
+          pointerEvents: 'auto', // CTA itself is tappable
+          width: '100%',
+          maxWidth: '372px' // 390px - 18px (9px per side)
+        }}
+      >
+        {/* Rotating CTA text */}
+        <div style={{
+          flex: '1 1 auto',
+          minWidth: 0,
+          position: 'relative',
+          height: '22px'
+        }}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={ctaIndex}
+              initial={{ opacity: isFirstRender ? 1 : 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              style={{
+                fontFamily: '"Futura PT Book", "Futura PT", sans-serif',
+                fontWeight: 400,
+                fontSize: '16px',
+                letterSpacing: '0.4px',
+                lineHeight: '22px',
+                color: '#999999',
+                cursor: 'pointer',
+                pointerEvents: 'none',
+                position: 'absolute',
+                width: '100%',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis'
+              }}
+            >
+              {ctaLines[ctaIndex]}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+            background: 'linear-gradient(254deg, #FFC9C6 -19.2%, #FFE3C6 49.04%, #B2A8FF 111.02%)',
+            borderRadius: '32px',
+            width: '40px',
+            height: '40px',
+            cursor: 'pointer',
+            pointerEvents: 'none'
+          }}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D2D2D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ pointerEvents: 'none' }}>
+            <path d="m5 12 7-7 7 7"/>
+            <path d="M12 19V5"/>
+          </svg>
+        </div>
+      </motion.div>
+      <style>{`
+        input::placeholder {
+          color: #999999 !important;
+          opacity: 1 !important;
+        }
+      `}</style>
+    </motion.div>
+  );
+}
+
 // Stylist Inline Component - "Denim era activated" design
-function StylistInlineAnimated({ onTileClick, onLazyClick }: { onTileClick?: (fit: string, image: string) => void; onLazyClick?: () => void }) {
+function StylistInlineAnimated({ onTileClick, onLazyClick, showInputBar = true }: { onTileClick?: (fit: string, image: string) => void; onLazyClick?: () => void; showInputBar?: boolean }) {
   const chips = [
     'Going out (again?)',
     'Chill day… sure',
@@ -1236,6 +1472,19 @@ function StylistInlineAnimated({ onTileClick, onLazyClick }: { onTileClick?: (fi
     'New Look pick',
     'Good denim only'
   ];
+
+  // NEW: auto-rotate hero looks
+  const looks = [look1, look2, look3, look4, look5, look6];
+  const [currentLookIndex, setCurrentLookIndex] = useState(0);
+
+  // NEW: auto-rotation timer (0.5 seconds per look, runs continuously)
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setCurrentLookIndex(prev => (prev + 1) % looks.length);
+    }, 500); // 0.5 seconds per look
+
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   return (
     <motion.div
@@ -1325,28 +1574,31 @@ function StylistInlineAnimated({ onTileClick, onLazyClick }: { onTileClick?: (fi
             width: 'calc(100% + 32px)'
           }}
         >
-          {/* Hero image centered on gradient */}
-          <motion.img
-            src={heroImage}
-            alt="Denim stylist"
-            initial={{ opacity: 0, y: 14, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{
-              duration: 0.35,
-              delay: 0.5,
-              ease: [0.34, 1.56, 0.64, 1]
-            }}
+          {/* Hero image centered on gradient - NEW: auto-rotating looks */}
+          <div
             style={{
               width: '280px',
-              height: 'auto',
-              objectFit: 'contain',
-              objectPosition: 'center',
+              height: '400px',
               margin: '0 auto',
-              display: 'block',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               position: 'relative',
               zIndex: 10
             }}
-          />
+          >
+            <img
+              src={looks[currentLookIndex]}
+              alt="Denim stylist"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'contain',
+                objectPosition: 'center',
+                display: 'block'
+              }}
+            />
+          </div>
           {/* Top fade overlay - white to transparent */}
           <div
             style={{
@@ -1443,86 +1695,88 @@ function StylistInlineAnimated({ onTileClick, onLazyClick }: { onTileClick?: (fi
           </motion.div>
         </div>
 
-        {/* Input Bar - below chips */}
-        <motion.div
-          initial={{ opacity: 0, y: 14, scale: 0.94 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{
-            duration: 0.35,
-            delay: 1.5,
-            ease: [0.34, 1.56, 0.64, 1]
-          }}
-          whileTap={{ scale: 0.98 }}
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            if (onLazyClick) {
-              onLazyClick();
-            }
-          }}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            backgroundColor: '#000000',
-            borderRadius: '46px',
-            paddingLeft: '20px',
-            paddingRight: '8px',
-            paddingTop: '8px',
-            paddingBottom: '8px',
-            marginTop: '16px',
-            marginLeft: '16px',
-            marginRight: '16px',
-            boxSizing: 'border-box',
-            cursor: 'pointer'
-          }}
-        >
-          <input
-            type="text"
-            placeholder="Vibe me a random fit..."
-            readOnly
-            style={{
-              flex: '1 1 auto',
-              fontFamily: '"Futura PT Book", "Futura PT", sans-serif',
-              fontWeight: 400,
-              backgroundColor: 'transparent',
-              outline: 'none',
-              border: 'none',
-              fontSize: '16px',
-              letterSpacing: '0.4px',
-              lineHeight: '22px',
-              color: '#FFFFFF',
-              minWidth: 0,
-              cursor: 'pointer',
-              pointerEvents: 'none'
-            }}
-          />
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-              background: 'linear-gradient(254deg, #FFC9C6 -19.2%, #FFE3C6 49.04%, #B2A8FF 111.02%)',
-              borderRadius: '32px',
-              width: '40px',
-              height: '40px',
-              cursor: 'pointer',
-              pointerEvents: 'none'
-            }}
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D2D2D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ pointerEvents: 'none' }}>
-              <path d="m5 12 7-7 7 7"/>
-              <path d="M12 19V5"/>
-            </svg>
-          </div>
-        </motion.div>
-        <style>{`
-          input::placeholder {
-            color: #999999 !important;
-            opacity: 1 !important;
-          }
-        `}</style>
+        {/* Input Bar - below chips (only shown when pill is not docked) */}
+        {showInputBar && (
+          <>
+            <motion.div
+              initial={{ opacity: 0, y: 14, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{
+                duration: 0.35,
+                delay: 1.5,
+                ease: [0.34, 1.56, 0.64, 1]
+              }}
+              whileTap={{ scale: 0.98 }}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (onLazyClick) {
+                  onLazyClick();
+                }
+              }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                backgroundColor: '#000000',
+                borderRadius: '46px',
+                paddingLeft: '20px',
+                paddingRight: '8px',
+                paddingTop: '8px',
+                paddingBottom: '8px',
+                marginTop: '16px',
+                marginLeft: '16px',
+                marginRight: '16px',
+                boxSizing: 'border-box',
+                cursor: 'pointer'
+              }}
+            >
+              {/* Static placeholder text */}
+              <div style={{
+                flex: '1 1 auto',
+                minWidth: 0,
+                fontFamily: '"Futura PT Book", "Futura PT", sans-serif',
+                fontWeight: 400,
+                fontSize: '16px',
+                letterSpacing: '0.4px',
+                lineHeight: '22px',
+                color: '#999999',
+                cursor: 'pointer',
+                pointerEvents: 'none',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis'
+              }}>
+                Pick my date-night outfit…
+              </div>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  background: 'linear-gradient(254deg, #FFC9C6 -19.2%, #FFE3C6 49.04%, #B2A8FF 111.02%)',
+                  borderRadius: '32px',
+                  width: '40px',
+                  height: '40px',
+                  cursor: 'pointer',
+                  pointerEvents: 'none'
+                }}
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D2D2D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ pointerEvents: 'none' }}>
+                  <path d="m5 12 7-7 7 7"/>
+                  <path d="M12 19V5"/>
+                </svg>
+              </div>
+            </motion.div>
+            <style>{`
+              input::placeholder {
+                color: #999999 !important;
+                opacity: 1 !important;
+              }
+            `}</style>
+          </>
+        )}
       </div>
     </motion.div>
   );
@@ -1546,6 +1800,8 @@ function ProductRow({
             <ProductCard
               image={productImages[startIndex]}
               productId={startIndex}
+              price={productPrices[startIndex % productPrices.length]}
+              description={productDescriptions[startIndex % productDescriptions.length]}
               heartedProducts={heartedProducts}
               onToggleHeart={onToggleHeart}
             />
@@ -1554,6 +1810,8 @@ function ProductRow({
             <ProductCard
               image={productImages[startIndex + 1]}
               productId={startIndex + 1}
+              price={productPrices[(startIndex + 1) % productPrices.length]}
+              description={productDescriptions[(startIndex + 1) % productDescriptions.length]}
               heartedProducts={heartedProducts}
               onToggleHeart={onToggleHeart}
             />
@@ -1676,21 +1934,25 @@ export function IOs1WithProps({ searchQuery, onSearch, onStylistTileClick, heart
   onToggleHeart?: (id: number) => void;
   onLazyLoadTrigger?: () => void;
 }) {
-  // Prototype variables
+  // Scroll state
   const [scrollDirection, setScrollDirection] = useState<'up' | 'down'>('up');
   const [isScrolling, setIsScrolling] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [showSortFilter, setShowSortFilter] = useState(true);
-  
+
   // Use external hearted products state if provided, otherwise use internal state
   const [internalHeartedProducts, setInternalHeartedProducts] = useState<Set<number>>(new Set());
   const heartedProducts = externalHeartedProducts || internalHeartedProducts;
-  const [showStylistSection, setShowStylistSection] = useState(false);
+  const [showStylistSection, setShowStylistSection] = useState(false); // Triggers halfway down
+  const [showDockedPill, setShowDockedPill] = useState(false); // NEW: only show when inline is out of view
+  const [inlineSectionFullyVisible, setInlineSectionFullyVisible] = useState(false); // Track if section has been fully visible
+  const [isThinkingActive, setIsThinkingActive] = useState(false); // NEW: locks scroll during thinking animation
+  const [hasPillLockedDocked, setHasPillLockedDocked] = useState(false); // NEW: session lock - once docked, stays docked forever
   const lastScrollY = useRef(0);
   const productsRef = useRef<HTMLDivElement>(null);
   const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
   const reappearTimeout = useRef<NodeJS.Timeout | null>(null);
-  const lazyTriggeredRef = useRef(false);
+  const stylistSectionRef = useRef<HTMLDivElement>(null); // NEW: ref for intersection observer
 
   const handleToggleHeart = (productId: number) => {
     if (externalOnToggleHeart) {
@@ -1717,25 +1979,18 @@ export function IOs1WithProps({ searchQuery, onSearch, onStylistTileClick, heart
   useEffect(() => {
     const handleScroll = () => {
       if (!productsRef.current) return;
-      
+
       const currentScrollY = productsRef.current.scrollTop;
       const scrollHeight = productsRef.current.scrollHeight;
       const clientHeight = productsRef.current.clientHeight;
       setScrollY(currentScrollY);
-      
-      // Check if user has scrolled to the very bottom (100%)
-      const scrollBottom = currentScrollY + clientHeight;
-      const isAtBottom = scrollBottom >= scrollHeight - 5; // 5px threshold for precision
-      if (isAtBottom && !lazyTriggeredRef.current) {
-        lazyTriggeredRef.current = true;
+
+      // NEW: Trigger stylist section halfway down
+      const scrollPercentage = (currentScrollY / (scrollHeight - clientHeight)) * 100;
+      if (scrollPercentage > 50 && !showStylistSection) {
         setShowStylistSection(true);
-        // Trigger the bottom sheet to open in peek mode - DISABLED
-        // Only opens when user taps the input bar
-        /* if (onLazyLoadTrigger) {
-          onLazyLoadTrigger();
-        } */
       }
-      
+
       // Detect scroll direction
       if (currentScrollY > lastScrollY.current && currentScrollY > 10) {
         setScrollDirection('down');
@@ -1743,10 +1998,10 @@ export function IOs1WithProps({ searchQuery, onSearch, onStylistTileClick, heart
       } else if (currentScrollY < lastScrollY.current) {
         setScrollDirection('up');
       }
-      
+
       // Set isScrolling to true
       setIsScrolling(true);
-      
+
       // Clear existing timeouts
       if (scrollTimeout.current) {
         clearTimeout(scrollTimeout.current);
@@ -1754,11 +2009,11 @@ export function IOs1WithProps({ searchQuery, onSearch, onStylistTileClick, heart
       if (reappearTimeout.current) {
         clearTimeout(reappearTimeout.current);
       }
-      
+
       // After 300ms of no scroll activity, set isScrolling to false
       scrollTimeout.current = setTimeout(() => {
         setIsScrolling(false);
-        
+
         // Add 40ms delay before reappearing
         reappearTimeout.current = setTimeout(() => {
           if (scrollDirection === 'up' || currentScrollY < 10) {
@@ -1766,12 +2021,12 @@ export function IOs1WithProps({ searchQuery, onSearch, onStylistTileClick, heart
           }
         }, 40);
       }, 300);
-      
+
       // Show at the very top
       if (currentScrollY < 10) {
         setShowSortFilter(true);
       }
-      
+
       lastScrollY.current = currentScrollY;
     };
 
@@ -1791,49 +2046,159 @@ export function IOs1WithProps({ searchQuery, onSearch, onStylistTileClick, heart
         clearTimeout(reappearTimeout.current);
       }
     };
-  }, [scrollDirection]);
+  }, [scrollDirection, showStylistSection]);
+
+  // NEW: Intersection observer to detect when inline section scrolls out of view
+  useEffect(() => {
+    if (!stylistSectionRef.current) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // Track if section has been fully visible
+        if (entry.isIntersecting && entry.intersectionRatio > 0.8) {
+          setInlineSectionFullyVisible(true);
+        }
+
+        // NEW: Session lock behavior - once docked, stays docked
+        // Only lock docked AFTER section has been fully visible once AND it scrolls out of view
+        if (inlineSectionFullyVisible && !entry.isIntersecting && !hasPillLockedDocked) {
+          setHasPillLockedDocked(true); // Permanent lock
+          setShowDockedPill(true);
+        }
+
+        // If already locked, ignore intersection changes (stays docked forever)
+        if (!hasPillLockedDocked && entry.isIntersecting) {
+          setShowDockedPill(false);
+        }
+      },
+      {
+        root: productsRef.current,
+        threshold: [0, 0.8] // Check at 0% and 80% visibility
+      }
+    );
+
+    observer.observe(stylistSectionRef.current);
+
+    return () => observer.disconnect();
+  }, [showStylistSection, inlineSectionFullyVisible, hasPillLockedDocked]);
 
   return (
-    <div className="bg-white content-stretch flex flex-col items-start relative size-full overflow-hidden" data-name="iOS">
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100vh',
+        backgroundColor: '#FFFFFF',
+        position: 'relative',
+        overflow: 'hidden'
+      }}
+      data-name="iOS"
+    >
+      {/* NEW: White gradient overlay during witty thinking - white at bottom, fades to transparent at top */}
+      <AnimatePresence>
+        {isThinkingActive && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            style={{
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              background: 'linear-gradient(to top, #FFFFFF 0%, #FFFFFF 60%, rgba(255,255,255,0) 100%)',
+              zIndex: 100,
+              pointerEvents: 'none'
+            }}
+          />
+        )}
+      </AnimatePresence>
+
       <IOsStatusBar />
       <IOsWithQuery searchQuery={searchQuery} onSearch={onSearch} heartedCount={heartedProducts.size} />
-      <div 
+      <div
         style={{
           position: 'sticky',
           top: 0,
           zIndex: 10,
+          width: '100%'
         }}
-        className="w-full"
       >
         <SortAndFilterMobile />
       </div>
+
+      {/* NEW: Scrollable container using inline styles */}
       <div
         ref={productsRef}
-        className="box-border content-stretch flex flex-col gap-[16px] items-center overflow-x-clip overflow-y-auto px-[0px] py-[16px] relative shrink-0 w-full flex-1"
+        style={{
+          flex: 1,
+          overflowY: isThinkingActive ? 'hidden' : 'auto',
+          overflowX: 'hidden',
+          WebkitOverflowScrolling: 'touch',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '16px',
+          alignItems: 'center',
+          padding: '16px 0',
+          position: 'relative',
+          width: '100%'
+        }}
         data-name="Products"
       >
-        <p className="font-futura font-normal leading-[20px] not-italic relative shrink-0 text-[#666666] text-[14px] text-center tracking-[0.6px] w-full">
+        <p style={{
+          fontFamily: '"Futura PT", sans-serif',
+          fontWeight: 400,
+          fontSize: '14px',
+          lineHeight: '20px',
+          color: '#666666',
+          letterSpacing: '0.6px',
+          textAlign: 'center',
+          width: '100%'
+        }}>
           {productImages.length} items found
         </p>
 
         {/* Dynamically render rows based on productImages array */}
-        {Array.from({ length: Math.ceil(productImages.length / 2) }).map((_, rowIndex) => (
-          <ProductRow
-            key={rowIndex}
-            startIndex={rowIndex * 2}
-            heartedProducts={heartedProducts}
-            onToggleHeart={handleToggleHeart}
-          />
-        ))}
+        {Array.from({ length: Math.ceil(productImages.length / 2) }).map((_, rowIndex) => {
+          const totalRows = Math.ceil(productImages.length / 2);
+          const midPoint = Math.floor(totalRows / 2); // Insert at middle of product grid
 
-        {showStylistSection && (
-          <DenimEraEntry
-            onTileClick={onStylistTileClick}
-            onLazyClick={handleStylistLazyClick}
-          />
-        )}
+          return (
+            <React.Fragment key={rowIndex}>
+              <ProductRow
+                startIndex={rowIndex * 2}
+                heartedProducts={heartedProducts}
+                onToggleHeart={handleToggleHeart}
+              />
+
+              {/* NEW: Inline stylist section - appears after midpoint row */}
+              {rowIndex === midPoint && showStylistSection && (
+                <div
+                  ref={stylistSectionRef}
+                  style={{ width: '100%' }}
+                >
+                  <DenimEraEntry
+                    onTileClick={onStylistTileClick}
+                    onLazyClick={handleStylistLazyClick}
+                    onThinkingStart={() => setIsThinkingActive(true)}
+                    onThinkingComplete={() => setIsThinkingActive(false)}
+                    showInputBar={!hasPillLockedDocked}
+                  />
+                </div>
+              )}
+            </React.Fragment>
+          );
+        })}
       </div>
-      <div className="absolute bottom-0 left-0 w-full">
+
+      {/* NEW: Docked input pill - permanently shows after inline section scrolls out once */}
+      <AnimatePresence>
+        {hasPillLockedDocked && <DockedInputPill onLazyClick={handleStylistLazyClick} />}
+      </AnimatePresence>
+
+      <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%' }}>
         <NavStylist />
       </div>
     </div>
